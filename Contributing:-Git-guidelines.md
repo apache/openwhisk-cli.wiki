@@ -197,5 +197,7 @@ Merging pull requests is primarily a mechanical process. Before merging, confirm
     ```
 
     Now the pull request has been merged. GitHub may not have closed it automatically, though, as the commits have new hashes. You can close it manually and make a note that the commits are in master, with different hashes.
+
+The above steps are equivalent to use the rebase and merge option when you merge a pull request by clicking the github merge button.
     
 
