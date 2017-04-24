@@ -1,41 +1,28 @@
-## Working with hooks
-
-The continuous integration builds enforce certain coding conventions. For instance, if you push code containing tabs, your build will fail immediately with the message:
-
-> ERROR: Code convention violated: Found a tab in...
-
-To make sure this never happens to you, you can run the same tests on your local machine every time you commit changes. To do this you install a [pre-commit hook](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) as follows:
-
-```
-printf '#!/usr/bin/env bash'"\npython ./tools/build/scanCode.py .\n" >> .git/hooks/pre-commit ; chmod u+x .git/hooks/pre-commit
-```
-
-(run the command above from the root OpenWhisk directory). This will run the checks _before you can even type in a commit message_. Note that this is a locally-installed hook, so if you check out the repository again, you need to reinstall it.
 
 ## Work with forks
 
 ### Setup and fork maintenance
 
-The instructions assume that the merger has set up a git remote with the name `upstream` to the root repository. We show next how to achieve this for the openwhisk Open Source repository. Concretely, you achieve this as follows:
+The instructions assume that the merger has set up a git remote with the name `upstream` to the root repository. We show next how to achieve this for the openwhisk-cli Open Source repository. Concretely, you achieve this as follows:
 
-  1. In GitHub, fork `openwhisk/openwhisk` to `yourname/openwhisk`.
+  1. In GitHub, fork `openwhisk/openwhisk-cli` to `yourname/openwhisk-cli`.
 
   2. Checkout your fork:
 
     ```
-    git clone git@github.com:yourname/openwhisk
+    git clone git@github.com:yourname/openwhisk-cli
     ```
 
   3. Add remote:
 
     ```
-    git remote add upstream git@github.com:openwhisk/openwhisk
+    git remote add upstream git@github.com:openwhisk/openwhisk-cli
     git fetch --all
     ```
 
-After this setup, your local `master`, should point to the same commit as `origin/master` and `upstream/master`. You can confirm that by running, e.g., `git log -1 --decorate` (FWIW, for log inspection, I personally recommend using [`tig`](https://github.com/jonas/tig)).
+After this setup, your local `master`, should point to the same commit as `origin/master` and `upstream/master`. You can confirm that by running, e.g., `git log -1 --decorate`.
 
-Now your remotes are set up. It is probably good practice to always keep your `origin/master` in sync with `upstream/master`. You don't have to, but it makes your life easier. I do all my work in branches in my fork, and periodically sync up my master with `upstream` as follows:
+Now your remotes are set up. It is probably good practice to always keep your `origin/master` in sync with `upstream/master`. You don't have to, but it makes your life easier. You can do all the work in branches in your fork, and periodically sync up my master with `upstream` as follows:
 
     git fetch --all --prune
     git checkout master
